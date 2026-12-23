@@ -64,19 +64,19 @@
               "description": "Shows an entry for review and saves it only after the user agrees.",
               "prompt": "Save this decision in ValorBrain: the weekly report goes out on Mondays at 9, because the board meets on Tuesdays.",
               "tools_triggered": "memory_draft, memory_store",
-              "expected_behavior": "Shows the exact title, content and visibility first and saves nothing. After the user agrees, saves the entry and returns its reference."
+              "expected_behavior": "Shows the exact title, content and visibility first and saves nothing. After the user agrees, saves the entry and returns its reference. When an earlier run already saved it, says so and shows that entry instead of a copy."
             },
             {
               "description": "Starts a work item, then resumes it in a new conversation by its reference.",
               "prompt": "In ValorBrain, start tracking this work: move the customer import to a queue. The next step is to choose the queue service.",
               "tools_triggered": "task_state",
-              "expected_behavior": "Creates a work item and returns its reference, goal and next step. In a new conversation, the prompt \"Resume that work\" with the reference returns the same goal and next step."
+              "expected_behavior": "Creates a work item and returns its reference, goal and next step. In a new conversation, the prompt \"Resume that work\" with the reference returns the same goal and next step. When an earlier run already opened it, returns that work item."
             },
             {
               "description": "Shows which account is connected.",
               "prompt": "Which ValorBrain account am I connected to?",
               "tools_triggered": "whoami",
-              "expected_behavior": "Returns the name of the connected account and whether it can save."
+              "expected_behavior": "Returns the e-mail of the connected account, its name when there is one, and whether it can save."
             }
           ],
           "negative": [

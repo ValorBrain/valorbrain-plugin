@@ -8,7 +8,7 @@ description: Find past decisions with their source, resume a work item from anot
 ## Answer from memory
 
 1. Search with `memory_retrieve`, one question at a time. For a task instead of a question, `memory_prepare` returns the related entries.
-2. Open the entry you will rely on with `get`. A search result is an excerpt.
+2. Open the entry you will rely on with `get`, with its reference in `file`. A search result is an excerpt.
 3. Answer with the source: what was decided, who decided it, the date and the reference. When the entry does not name an author or a date, say that it is unknown.
 4. If two entries disagree, say so and show both. If nothing matches, say that memory has nothing about it.
 
