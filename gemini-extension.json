@@ -1,6 +1,6 @@
 {
   "name": "valorbrain",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared memory for teams that work with AI agents. Find what was decided, by whom and when, record new decisions, and hand off work with its context.",
   "mcpServers": {
     "valorbrain": {

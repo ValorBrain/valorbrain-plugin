@@ -57,6 +57,19 @@ gemini extensions install https://github.com/ValorBrain/valorbrain-plugin
 
 Then run `/mcp auth valorbrain`.
 
+**OpenClaw**
+
+```
+openclaw mcp add valorbrain --url "https://mcpbrain.valor.digital/mcp?profile=team" --transport streamable-http --auth oauth
+openclaw mcp login valorbrain
+```
+
+This connects the server. The [docs page](https://docs.valorbrain.com.br/en/docs/integrations/openclaw) has the demo and the check.
+
+**Hermes Agent** has a plugin of its own, a memory provider that adds what relates to each message: [hermes-valorbrain](https://github.com/ValorBrain/hermes-valorbrain).
+
+**Kiro** and other clients that read [Agent Plugins](https://agent-plugins.org): this repository is a package in that format, with `plugin.json`, `mcp.json` and `skills/` at the root.
+
 **Only the skills**, for an agent that already has the server:
 
 ```

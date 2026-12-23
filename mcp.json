@@ -1,6 +1,8 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "valorbrain": {
+      "type": "streamable-http",
       "url": "https://mcpbrain.valor.digital/mcp?profile=team"
     }
   }
