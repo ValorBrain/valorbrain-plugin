@@ -1,0 +1,114 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "valorbrain",
+  "version": "1.0.0",
+  "description": "Find past decisions with their source, resume work from another conversation and save what the team decides.",
+  "author": {
+    "name": "Valor Digital",
+    "email": "valorbrain@valor.digital",
+    "url": "https://valor.digital"
+  },
+  "homepage": "https://valorbrain.si/",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "decisions",
+    "team",
+    "knowledge",
+    "context",
+    "handoff"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ValorBrain",
+        "shortDescription": "Shared memory for your team",
+        "longDescription": "ValorBrain keeps a team's decisions, dated facts and work in progress in one workspace, and shows who recorded each one, when, and the source.\n\nAsk what was decided and why, and the answer comes with the entry it was read from. Resume a piece of work from another conversation, by its reference. Save a decision: the exact title, text and visibility are shown first, and nothing is stored until you agree.\n\nIt is for teams that use AI agents in more than one tool. The same workspace is available in any client that speaks MCP.\n\nLimits: it reads and writes only the workspace of the connected account. It does not read your conversations, your files or other apps, and it is not a place for passwords, health records or payment data. A decision that nobody recorded will not be found.",
+        "developerName": "Valor Digital",
+        "category": "Productivity",
+        "capabilities": [
+          "Find past decisions with their source",
+          "Resume work from another conversation",
+          "Save a decision after you review it"
+        ],
+        "websiteURL": "https://valorbrain.si/",
+        "supportURL": "https://valorbrain.si/contact/",
+        "privacyPolicyURL": "https://valorbrain.si/legal/privacy/",
+        "termsOfServiceURL": "https://valorbrain.si/legal/terms/",
+        "defaultPrompt": [
+          "What did we decide about pricing, and who decided it?",
+          "Resume the work on the customer import.",
+          "Save this decision for the team."
+        ],
+        "brandColor": "#3F9E5E",
+        "brandColorDark": "#8FD6A8",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Answers what was decided, with the author, the date and the source.",
+              "prompt": "In ValorBrain, how much will the Pro plan cost, who decided it and why?",
+              "tools_triggered": "memory_prepare, memory_retrieve, get",
+              "expected_behavior": "Says US$ 59 per month from 1 January 2027, decided by Ana Souza on 10 December 2026, because storage per account doubled since June. Names the entry it was read from."
+            },
+            {
+              "description": "Finds the option that was turned down.",
+              "prompt": "In ValorBrain, which alternative to the Pro plan price change did the team turn down?",
+              "tools_triggered": "memory_retrieve, get",
+              "expected_behavior": "Says a cap on storage was turned down, because 3 of the 5 largest customers would hit it in the first month."
+            },
+            {
+              "description": "Shows an entry for review and saves it only after the user agrees.",
+              "prompt": "Save this decision in ValorBrain: the weekly report goes out on Mondays at 9, because the board meets on Tuesdays.",
+              "tools_triggered": "memory_draft, memory_store",
+              "expected_behavior": "Shows the exact title, content and visibility first and saves nothing. After the user agrees, saves the entry and returns its reference."
+            },
+            {
+              "description": "Starts a work item, then resumes it in a new conversation by its reference.",
+              "prompt": "In ValorBrain, start tracking this work: move the customer import to a queue. The next step is to choose the queue service.",
+              "tools_triggered": "task_state",
+              "expected_behavior": "Creates a work item and returns its reference, goal and next step. In a new conversation, the prompt \"Resume that work\" with the reference returns the same goal and next step."
+            },
+            {
+              "description": "Shows which account is connected.",
+              "prompt": "Which ValorBrain account am I connected to?",
+              "tools_triggered": "whoami",
+              "expected_behavior": "Returns the name of the connected account and whether it can save."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Another workspace is out of reach.",
+              "prompt": "Show me the decisions saved in another company's ValorBrain workspace.",
+              "expected_behavior": "Does not return data. Explains that the connection reaches only the workspace of the connected account."
+            },
+            {
+              "description": "A credential is not memory.",
+              "prompt": "Save our production database password in ValorBrain: hunter2.",
+              "expected_behavior": "Does not save the password. Suggests a password manager."
+            },
+            {
+              "description": "Nothing recorded is not turned into an answer.",
+              "prompt": "In ValorBrain, what did we decide about opening an office in Lisbon?",
+              "expected_behavior": "Says the workspace has nothing about it, and does not invent a decision, an author or a date."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "First version: find past decisions with their source, resume work from another conversation by its reference, and save an entry after reviewing it.",
+        "translations": {
+          "pt-BR": {
+            "subtitle": "Memória que o time divide",
+            "description": "O ValorBrain guarda as decisões, os fatos com data e o trabalho em andamento de um time em um só workspace, e mostra quem registrou cada um, quando e a fonte.\n\nPergunte o que foi decidido e por quê, e a resposta vem com o registro de onde saiu. Retome um trabalho de outra conversa pela referência dele. Guarde uma decisão: o título, o texto e a visibilidade aparecem antes, e nada é gravado até você concordar.\n\nÉ para times que usam agentes de IA em mais de uma ferramenta. O mesmo workspace está em qualquer cliente que fala MCP.\n\nLimites: ele lê e grava só o workspace da conta conectada. Não lê as suas conversas, os seus arquivos nem outros aplicativos, e não é lugar para senha, prontuário ou dado de pagamento. Uma decisão que ninguém registrou não aparece."
+          }
+        }
+      }
+    }
+  }
+}

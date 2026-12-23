@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "valorbrain": {
+      "type": "streamable-http",
+      "url": "https://mcpbrain.valor.digital/mcp?profile=chatgpt",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://mcpbrain.valor.digital/oauth/authorize",
+            "tokenUrl": "https://mcpbrain.valor.digital/oauth/token",
+            "registrationUrl": "https://mcpbrain.valor.digital/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}
