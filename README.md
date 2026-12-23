@@ -18,6 +18,16 @@ A real answer from Claude Code, over a test workspace with a made-up company, to
 > - **Why:** storage per account doubled since June, and the plan stopped covering it.
 > - **Turned down:** a cap on storage, because 3 of the 5 largest customers would hit it in the first month.
 
+### Without an account
+
+A read-only demo is open to any MCP client: the memory of a made-up company, with no token and no login.
+
+```
+claude mcp add --transport http --scope user valorbrain-demo https://demo.valorbrain.si/mcp
+```
+
+Open a new session and ask: "Using valorbrain-demo, can I deploy the orders service on 26 December?" The [demo page](https://valorbrain.si/demo/?utm_source=github&utm_medium=readme&utm_campaign=demo) has the command for the other clients and four more questions.
+
 ## What you get
 
 | Skill | What it does |
