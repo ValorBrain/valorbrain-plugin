@@ -1,0 +1,15 @@
+{
+  "name": "valorbrain",
+  "version": "1.0.0",
+  "description": "Shared memory for teams that work with AI agents. Find what was decided, by whom and when, record new decisions, and hand off work with its context.",
+  "mcpServers": {
+    "valorbrain": {
+      "type": "http",
+      "url": "https://mcpbrain.valor.digital/mcp?profile=team",
+      "oauth": {
+        "enabled": true,
+        "scopes": ["read", "write"]
+      }
+    }
+  }
+}

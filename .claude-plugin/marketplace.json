@@ -1,0 +1,17 @@
+{
+  "name": "valorbrain",
+  "description": "ValorBrain: shared memory for teams that work with AI agents.",
+  "owner": {
+    "name": "Valor Digital",
+    "url": "https://valor.digital"
+  },
+  "plugins": [
+    {
+      "name": "valorbrain",
+      "source": "./",
+      "description": "Find what was decided, by whom and when, record new decisions, and hand off work with its context.",
+      "category": "productivity",
+      "tags": ["memory", "team", "decisions", "handoff"]
+    }
+  ]
+}

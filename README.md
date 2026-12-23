@@ -1,0 +1,62 @@
+# ValorBrain
+
+**Shared memory for teams that work with AI agents.** What someone decides in one session reaches the next person or agent, with who said it, when, and the source.
+
+Your agent stops asking what the team already answered. You stop repeating it.
+
+## Try it
+
+- "What did we decide about the pricing page, and who decided it?"
+- "We are going with Postgres 18 for the new service, because of the backup tool. Record it."
+- "I'm stopping here. Hand this over to Ana, with what is left to do."
+
+## What you get
+
+| Skill | What it does |
+|---|---|
+| `recall` | Finds past decisions, facts and open work, and answers with the author, the date and the source |
+| `record` | Saves a decision as a dated fact plus the reasoning, under a key that the next change reuses |
+| `handoff` | Passes unfinished work to a teammate, another agent or your next session, with what is done, what is open and the next step |
+
+The plugin also connects the ValorBrain MCP server, which holds the memory. The same workspace works from Claude, Claude Code, Codex, Cursor, Gemini CLI, VS Code and any other client that speaks MCP.
+
+## Install
+
+**Claude Code**
+
+```
+/plugin marketplace add ValorBrain/valorbrain-plugin
+/plugin install valorbrain@valorbrain
+```
+
+Then run `/mcp`, choose `valorbrain` and sign in.
+
+**Gemini CLI**
+
+```
+gemini extensions install https://github.com/ValorBrain/valorbrain-plugin
+```
+
+Then run `/mcp auth valorbrain`.
+
+**Any other MCP client**: add `https://mcpbrain.valor.digital/mcp?profile=team` as a remote server and sign in with OAuth.
+
+The first sign-in creates the workspace. The free plan needs no card.
+
+## What leaves your machine
+
+Only what a tool call carries: the question it searches for, or the text it saves. Each call goes to `mcpbrain.valor.digital` over HTTPS, under the account you signed in with.
+
+The plugin has no hooks and no scripts. It does not read your files, your conversation or your environment, and it installs nothing. Everything it contains is Markdown and JSON in this repository.
+
+Data is stored in Brazil. People in your workspace see what you save, unless you save it as private. `memory_forget` removes an entry. See the [privacy policy](https://valorbrain.si/legal/privacy/).
+
+Do you want context added to every prompt, without asking? That needs hooks, and lives in a [separate plugin](https://github.com/ValorBrain/valorbrain-harness/tree/main/claude-code) that lists what it sends.
+
+## Help
+
+- Documentation: https://docs.valorbrain.com.br/en/docs/mcp
+- Support: https://valorbrain.si/contact/
+- Something wrong in the plugin: [open an issue](https://github.com/ValorBrain/valorbrain-plugin/issues)
+
+Made by [Valor Digital](https://valor.digital). MIT license.
