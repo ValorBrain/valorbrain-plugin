@@ -10,6 +10,14 @@ It works for one person too: one memory for all of your agents, in every tool yo
 - "We are going with Postgres 18 for the new service, because of the backup tool. Record it."
 - "I'm stopping here. Hand this over to Ana, with what is left to do."
 
+A real answer from Claude Code, over a test workspace with a made-up company, to "How much is the Pro plan, who decided it and what did we turn down?":
+
+> **The Pro plan goes from US$ 49 to US$ 59 per month on 1 January 2027.** Today is 23 December 2026, so it's still US$ 49. Current customers keep US$ 49 until their renewal.
+>
+> - **Who decided:** Ana Souza (product), on 10 December 2026.
+> - **Why:** storage per account doubled since June, and the plan stopped covering it.
+> - **Turned down:** a cap on storage, because 3 of the 5 largest customers would hit it in the first month.
+
 ## What you get
 
 | Skill | What it does |
@@ -38,6 +46,12 @@ gemini extensions install https://github.com/ValorBrain/valorbrain-plugin
 ```
 
 Then run `/mcp auth valorbrain`.
+
+**Only the skills**, for an agent that already has the server:
+
+```
+npx skills add ValorBrain/valorbrain-plugin
+```
 
 **Any other MCP client**: add `https://mcpbrain.valor.digital/mcp?profile=team` as a remote server and sign in with OAuth.
 

@@ -26,3 +26,7 @@ Something learned the hard way goes to `memory_store` with `type: "lesson"`: wha
 ## After you save
 
 Tell the user in one line what was saved and its reference. If the call failed, say so and keep the text in the answer, so nothing is lost.
+
+## If the tools are missing
+
+This skill uses the ValorBrain MCP server. Tell the user to add `https://mcpbrain.valor.digital/mcp?profile=team` to their client and sign in, then continue. Do not keep the memory in a local file instead.

@@ -27,3 +27,7 @@ Write what failed as well. "Tried X, it broke Y" saves the next person the same 
 2. Read the one you are taking, then check its claims against the files or the service. Time has passed since it was written.
 3. If the state no longer matches the handoff, tell the user what changed before you continue.
 4. `action: "consume"` closes the handoff. Call it when the work is finished, with a `note` that says how it ended. A handoff that you only read stays open.
+
+## If the tools are missing
+
+This skill uses the ValorBrain MCP server. Tell the user to add `https://mcpbrain.valor.digital/mcp?profile=team` to their client and sign in, then continue. Do not keep the memory in a local file instead.
