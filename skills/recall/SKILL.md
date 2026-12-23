@@ -10,7 +10,7 @@ Answer from the team's memory, and show where the answer comes from.
 1. **Start with the task.** Call `memory_prepare` with the work in one sentence. It returns goals in progress, what changed recently and the memory relevant to that sentence.
 2. **Then ask one question at a time.**
    - A topic or a reason: `memory_retrieve`.
-   - An exact value, name, ID or date: `memory_grep`. It takes a regular expression, so write `\$` and `\.` for a literal `$` or `.`.
+   - An exact value, name, ID or date: `memory_grep`. The pattern is a regular expression. Start it with `***=` to match the rest literally, as in `***=R$ 1.000`.
    - What a fact was on a given day: `keyed_facts_as_of`.
    - What a person or an agent did lately: `memory_recent`.
 3. **Open what you will rely on.** A search result is a snippet. Read the entry with `get` before you build on it.
