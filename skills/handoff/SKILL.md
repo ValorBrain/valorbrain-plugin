@@ -25,5 +25,5 @@ Write what failed as well. "Tried X, it broke Y" saves the next person the same 
 
 1. `team_handoff` with `action: "list"` shows the open ones.
 2. Read the one you are taking, then check its claims against the files or the service. Time has passed since it was written.
-3. `action: "consume"` marks it as yours. Do this when you start, not when you read.
-4. If the state no longer matches the handoff, tell the user what changed before you continue.
+3. If the state no longer matches the handoff, tell the user what changed before you continue.
+4. `action: "consume"` closes the handoff. Call it when the work is finished, with a `note` that says how it ended. A handoff that you only read stays open.
