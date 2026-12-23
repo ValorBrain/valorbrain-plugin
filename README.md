@@ -49,7 +49,7 @@ Only what a tool call carries: the question it searches for, or the text it save
 
 The plugin has no hooks and no scripts. It does not read your files, your conversation or your environment, and it installs nothing. Everything it contains is Markdown and JSON in this repository.
 
-Data is stored in Brazil. People in your workspace see what you save, unless you save it as private. `memory_forget` removes an entry. See the [privacy policy](https://valorbrain.si/legal/privacy/).
+Data is stored in Brazil. People in your workspace see what you save, unless you save it as private. `memory_forget` removes an entry and what was derived from it, and cannot be undone. See the [privacy policy](https://valorbrain.si/legal/privacy/).
 
 Do you want context added to every prompt, without asking? That needs hooks, and lives in a [separate plugin](https://github.com/ValorBrain/valorbrain-harness/tree/main/claude-code) that lists what it sends.
 
