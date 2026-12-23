@@ -2,7 +2,7 @@
 
 **Shared memory for teams that work with AI agents.** What someone decides in one session reaches the next person or agent, with who said it, when, and the source.
 
-Your agent stops asking what the team already answered. You stop repeating it.
+It works for one person too: one memory for all of your agents, in every tool you use.
 
 ## Try it
 
@@ -41,7 +41,7 @@ Then run `/mcp auth valorbrain`.
 
 **Any other MCP client**: add `https://mcpbrain.valor.digital/mcp?profile=team` as a remote server and sign in with OAuth.
 
-The first sign-in creates the workspace. The free plan needs no card.
+The first sign-in creates the workspace. The free plan is one person with all of their agents, and needs no card. Sharing with other people is part of the [paid plans](https://valorbrain.si/pricing/).
 
 ## What leaves your machine
 
