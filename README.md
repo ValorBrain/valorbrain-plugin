@@ -49,6 +49,14 @@ The plugin also connects the ValorBrain MCP server, which holds the memory. The 
 
 Then run `/mcp`, choose `valorbrain` and sign in.
 
+**Codex**
+
+```
+codex plugin marketplace add ValorBrain/valorbrain-plugin
+codex plugin add valorbrain@valorbrain
+codex mcp login valorbrain
+```
+
 **Gemini CLI**
 
 ```
