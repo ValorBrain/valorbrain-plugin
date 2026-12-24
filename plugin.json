@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "valorbrain",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Shared memory for teams that work with AI agents. Find what was decided, by whom and when, record new decisions, and hand off work with its context.",
   "author": {
     "name": "Valor Digital",

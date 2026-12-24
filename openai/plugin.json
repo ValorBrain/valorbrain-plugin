@@ -10,18 +10,11 @@
   },
   "homepage": "https://valorbrain.si/",
   "license": "MIT",
-  "keywords": [
-    "memory",
-    "decisions",
-    "team",
-    "knowledge",
-    "context",
-    "handoff"
-  ],
+  "keywords": ["memory", "team memory", "shared memory", "agent memory", "ai memory", "project memory", "company memory", "long-term memory", "decisions", "decision log", "team decisions", "knowledge base", "team knowledge", "company knowledge", "knowledge management", "shared context", "project context", "handoff", "work handoff"],
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "ValorBrain",
+        "displayName": "Memory by ValorBrain",
         "shortDescription": "Shared memory for your team",
         "longDescription": "ValorBrain keeps a team's decisions, dated facts and work in progress in one workspace, and shows who recorded each one, when, and the source.\n\nAsk what was decided and why, and the answer comes with the entry it was read from. Resume a piece of work from another conversation, by its reference. Save a decision: the exact title, text and visibility are shown first, and nothing is stored until you agree.\n\nIt is for teams that use AI agents in more than one tool. The same workspace is available in any client that speaks MCP.\n\nLimits: it reads and writes only the workspace of the connected account. It does not read your conversations, your files or other apps, and it is not a place for passwords, health records or payment data. A decision that nobody recorded will not be found.",
         "developerName": "Valor Digital",
