@@ -39,6 +39,7 @@
         "logo": "./assets/icon.png"
       },
       "review": {
+        "demo_recording_url": "https://demo.valorbrain.si/walkthrough.mp4",
         "test_cases": {
           "positive": [
             {
